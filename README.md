@@ -1,7 +1,6 @@
 # stevetout.com (redesign, first version)
 
-Next.js 16 (App Router) + Tailwind CSS v4 + shadcn/ui, built as a **static export** and served by
-**Cloudflare Workers Static Assets**.
+Next.js 16 (App Router) + Tailwind CSS v4 + shadcn/ui, built as a **static export** and deployed on **Vercel**.
 
 ## Run
 
@@ -9,7 +8,6 @@ Next.js 16 (App Router) + Tailwind CSS v4 + shadcn/ui, built as a **static expor
 npm install
 npm run dev          # http://localhost:3000
 npm run build        # writes the static site to ./out
-npx wrangler deploy  # deploys ./out to Cloudflare Workers (see wrangler.jsonc)
 ```
 
 ## Environment variables (build time)
@@ -19,12 +17,10 @@ npx wrangler deploy  # deploys ./out to Cloudflare Workers (see wrangler.jsonc)
 | `NEXT_PUBLIC_STEVEBOT_URL` | Steve Bot app URL (Vercel or the planned subdomain). Embedded on /stevebot. |
 | `NEXT_PUBLIC_WEB3FORMS_KEY` | Web3Forms access key; contact form emails go to the address tied to the key. |
 
-## Why static export on Workers (not OpenNext or vinext)
+## Hosting
 
-The content doc asks for `output: 'export'`, and the site has no server needs: the contact form posts
-to Web3Forms, consent is client side, and Steve Bot is an iframe. A static export on Workers Static
-Assets needs no adapter, has no cold starts and is free. If server features are ever needed, move to
-`@opennextjs/cloudflare` (stable, widely used) rather than vinext (still experimental).
+Vercel builds this with zero config (import the repo, add the env vars above). Static export keeps
+the site fast and cheap; drop `output: 'export'` later if server features are needed.
 
 ## Where things live
 
