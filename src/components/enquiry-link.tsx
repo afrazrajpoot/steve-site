@@ -22,6 +22,7 @@ export function EnquiryLink({
   return (
     <Link
       href="/#contact"
+      data-enquiry={enquiry}
       className={className}
       onClick={() => {
         window.dispatchEvent(new CustomEvent(ENQUIRY_EVENT, { detail: enquiry }));

@@ -64,6 +64,14 @@ export function ContactForm() {
 
     setStatus("submitting");
     try {
+      if (process.env.NEXT_PUBLIC_CONTACT_DEMO === "1") {
+        // Preview builds only: pretend the submission succeeded.
+        await new Promise((r) => setTimeout(r, 600));
+        formRef.current?.reset();
+        setEnquiry("");
+        setStatus("success");
+        return;
+      }
       if (!ACCESS_KEY) throw new Error("Contact form is not configured (NEXT_PUBLIC_WEB3FORMS_KEY).");
       const label = enquiryTypes.find((t) => t.value === enquiry)?.label ?? "General";
       data.set("access_key", ACCESS_KEY);
