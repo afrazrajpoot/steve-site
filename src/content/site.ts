@@ -230,5 +230,11 @@ export const steveBot = {
     "My AI digital twin, built on my book, essays and podcasts. Ask it what I think about cybersecurity leadership, AI governance and identity.",
   disclosure:
     "Steve Bot is an AI. It can be wrong, and it does not give advice for your specific situation. When it matters,",
+  starters: [
+    "What is Strategic Performance Intelligence?",
+    "How should a CISO earn a seat at the board table?",
+    "What does being on the razor's edge mean for a CISO?",
+    "How do I move my team from reactive to strategic?",
+  ],
   draft: true,
 };

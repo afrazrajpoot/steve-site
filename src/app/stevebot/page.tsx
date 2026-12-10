@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BotIcon } from "lucide-react";
-import { site, steveBot } from "@/content/site";
+import { steveBot } from "@/content/site";
+import { SteveBotChat } from "@/components/stevebot/steve-bot-chat";
 
 export const metadata: Metadata = {
   title: "Ask Steve Bot, my AI digital twin",
@@ -26,24 +27,7 @@ export default function SteveBotPage() {
       </div>
 
       <div className="mt-4 min-h-0 flex-1 overflow-hidden rounded-lg border border-border bg-card">
-        {site.steveBotUrl ? (
-          <iframe
-            src={site.steveBotUrl}
-            title="Steve Bot chat"
-            className="size-full border-0"
-            allow="clipboard-write"
-            loading="eager"
-          />
-        ) : (
-          <div className="flex size-full flex-col items-center justify-center gap-3 p-8 text-center">
-            <BotIcon className="size-10 text-sky" aria-hidden="true" />
-            <p className="font-serif text-xl text-heading">Steve Bot will appear here.</p>
-            <p className="max-w-md text-sm text-muted-foreground">
-              Set <code className="rounded bg-muted px-1.5 py-0.5">NEXT_PUBLIC_STEVEBOT_URL</code> to the
-              Vercel app or its subdomain and rebuild.
-            </p>
-          </div>
-        )}
+        <SteveBotChat starters={steveBot.starters} />
       </div>
 
       <p className="mt-3 text-xs text-muted-foreground sm:text-sm">
